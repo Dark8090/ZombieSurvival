@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36286c8ede26c6140a8f5086f8e82983, type: 3}
   m_Name: Potion
   m_EditorClassIdentifier: Assembly-CSharp::RangedWeaponData
-  ID: 0
+  ID: 5
   WeaponName: Potion
   Description: Acid...
   Sprite: {fileID: 3784591575114305020, guid: 2e853291958836245973f63cb8d08086, type: 3}
-  WeaponPrefab: {fileID: 0}
+  WeaponPrefab: {fileID: 1482293293516387941, guid: 10386b5f9d301f7459c23799d9bbbc46, type: 3}
   WeaponType: 0
   Level: 1
   MaxLevel: 5
@@ -28,6 +28,7 @@ MonoBehaviour:
   CanEvolution: 0
   RequiredPassiveItemToEvolution: {fileID: 0}
   EvolutionWeapon: {fileID: 0}
+  ConsumePassiveItemOnEvolution: 0
   AttackSound: {fileID: 0}
   HitSound: {fileID: 0}
   ReloadSound: {fileID: 0}

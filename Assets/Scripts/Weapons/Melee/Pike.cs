@@ -21,9 +21,10 @@ public class Pike : MeleeWeapon
 
     private void Start()
     {
+        //playerTransform = GameObject.FindWithTag("Player").GetComponent<Transform>();
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         mouseFollow = playerTransform.GetComponent<MouseFollow>();
-        transform.position = playerTransform.position;
+        transform.position = playerTransform.position; //TODO: Исправить. При спавне Pike, playerTransform = null, +оружие некорректно себя ведет (движется при поворотах игрока)
 
 
 

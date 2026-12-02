@@ -1,5 +1,6 @@
 using Unity.VisualScripting;
 using UnityEngine;
+using static Humanizer.In;
 
 public class PlayerStats : MonoBehaviour
 {
@@ -37,6 +38,10 @@ public class PlayerStats : MonoBehaviour
         set
         {
             CurrentHealth = value;
+            if (CurrentHealth <= 0) //TODO: Доделать логику смерти игрока (нормально ли то, что проверка и вызов метода происходит в свойстве?)
+            {
+                Death();
+            }
             //UIManager.Instance.UpdateHealthSlider(CurrentHealth, MaxHealth); //TODO: Реализовать отображение игрока и изменять его
         }
     }
@@ -46,7 +51,7 @@ public class PlayerStats : MonoBehaviour
     public int maxExperience = 100;
 
     private int currentLevel = 1;
-    private int maxLevel = 50;
+    private int maxLevel = 100;
 
 
     
@@ -73,36 +78,75 @@ public class PlayerStats : MonoBehaviour
         }
 
 
-
-        TestDamage(10);
     }
 
 
-    private void TestDamage(float value)
+
+    public void Death()
     {
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            CurrentHealth -= value;
-        }
+       Destroy(gameObject);
     }
-
     public void Heal(float amount)
     {
         CurrentHealth = Mathf.Min(MaxHealth, CurrentHealth + amount);
     }
+    //public void RecalculateStats()
+    //{
+    //    foreach (var item in InventorySystem.Instance.PassiveItemsList)
+    //    {
+    //        if (item == null) continue;
+    //        MaxHealth = item.GetMaxHealthBonus();
+    //        RegenerationHealth = item.GetRegenerationHealthBonus();
+    //        Armor = item.GetArmorBonus();
+    //        MoveSpeed = item.GetMoveSpeedBonus();
+    //    }
+
+
+    //    CurrentHealth = Mathf.Min(CurrentHealth, MaxHealth);
+    //}
+
+    // Итог = базовое значение персонажа + сумма бонусов всех пассивных предметов.
+    // Могущество (Might) теперь тоже пересчитывается. При росте MaxHealth текущее здоровье увеличивается на разницу,
+    // а при падении ограничивается новым максимумом.
     public void RecalculateStats()
     {
-        foreach (var item in InventorySystem.Instance.PassiveItemsList)
+        if (characterBase == null)
         {
-            if (item == null) continue;
-            MaxHealth = item.GetMaxHealthBonus();
-            RegenerationHealth = item.GetRegenerationHealthBonus();
-            Debug.Log(item.GetRegenerationHealthBonus());
-            Armor = item.GetArmorBonus();
-            MoveSpeed = item.GetMoveSpeedBonus();
+            characterBase = GetComponent<CharacterBase>();
         }
 
+        CharacterData data = characterBase.CharacterData;
+        float maxHealth = data.MaxHealth;
+        float regenerationHealth = data.RegenerationHealth;
+        float armor = data.Armor;
+        float moveSpeed = data.MoveSpeed;
+        //float might = data.Might;
 
+        if (InventorySystem.Instance != null)
+        {
+            foreach (var item in InventorySystem.Instance.PassiveItemsList)
+            {
+                if (item == null) continue;
+                maxHealth += item.GetMaxHealthBonus();
+                regenerationHealth += item.GetRegenerationHealthBonus();
+                armor += item.GetArmorBonus();
+                moveSpeed += item.GetMoveSpeedBonus();
+                //might += item.GetStrenghtBonus();
+            }
+        }
+
+        float healthDelta = maxHealth - MaxHealth;
+
+        MaxHealth = maxHealth;
+        RegenerationHealth = regenerationHealth;
+        Armor = armor;
+        MoveSpeed = moveSpeed;
+        //Might = might;
+
+        if (healthDelta > 0f)
+        {
+            CurrentHealth += healthDelta;
+        }
         CurrentHealth = Mathf.Min(CurrentHealth, MaxHealth);
     }
 

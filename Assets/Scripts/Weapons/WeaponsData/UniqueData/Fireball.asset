@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 690a29b93ad4f324bb0cfc98bba7e121, type: 3}
   m_Name: Fireball
   m_EditorClassIdentifier: Assembly-CSharp::UniqueWeaponData
-  ID: 3
+  ID: 6
   WeaponName: Fireball
   Description: fireball
   Sprite: {fileID: -7378535130703693053, guid: c537d85364d1a724e9d3f69cad5f6af1, type: 3}
   WeaponPrefab: {fileID: 1001653250779096693, guid: d05ffbdb892460c479b517413443eaf5, type: 3}
   WeaponType: 0
-  Level: 5
+  Level: 1
   MaxLevel: 5
   BaseDamage: 100
   FireRate: 3
@@ -28,6 +28,7 @@ MonoBehaviour:
   CanEvolution: 1
   RequiredPassiveItemToEvolution: {fileID: 11400000, guid: a44c10f8d51795646ab21b3dfd1e19e4, type: 2}
   EvolutionWeapon: {fileID: 11400000, guid: 68fd6dd514f0aba48a5b6c1e29fca660, type: 2}
+  ConsumePassiveItemOnEvolution: 1
   AttackSound: {fileID: 0}
   HitSound: {fileID: 0}
   ReloadSound: {fileID: 0}

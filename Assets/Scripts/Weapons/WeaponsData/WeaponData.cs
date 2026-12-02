@@ -25,6 +25,7 @@ public class WeaponData : ScriptableObject
     public bool CanEvolution;
     public PassiveItemData RequiredPassiveItemToEvolution;
     public WeaponData EvolutionWeapon;
+    public bool ConsumePassiveItemOnEvolution = false;
 
 
 

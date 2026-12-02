@@ -12,14 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c1325d41ad1b4f34b86d20010a4aa09f, type: 3}
   m_Name: PassiveItem_Pummarola
   m_EditorClassIdentifier: Assembly-CSharp::PassiveItemData
-  ID: 2
+  ID: 130
   Name: Pummarola
   Description: RegenHP
   Sprite: {fileID: -4885878364636539697, guid: c537d85364d1a724e9d3f69cad5f6af1, type: 3}
-  ItemPrefab: {fileID: 0}
+  ItemPrefab: {fileID: 1659192922123639798, guid: 7087c9d2ff25d1b45aa96d20bf454d67, type: 3}
   ItemType: 0
   xdxdxdxdxd: 
-  Level: 5
+  Level: 1
   MaxLevel: 5
   MaxHealth: 0
   RegenerationHealth: 0.2

@@ -28,6 +28,7 @@ MonoBehaviour:
   CanEvolution: 0
   RequiredPassiveItemToEvolution: {fileID: 0}
   EvolutionWeapon: {fileID: 0}
+  ConsumePassiveItemOnEvolution: 0
   AttackSound: {fileID: 0}
   HitSound: {fileID: 0}
   ReloadSound: {fileID: 0}

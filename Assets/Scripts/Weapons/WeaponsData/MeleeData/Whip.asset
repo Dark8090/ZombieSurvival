@@ -12,17 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 30f23542d1e6ecc4ba6681eb649d9ea4, type: 3}
   m_Name: Whip
   m_EditorClassIdentifier: Assembly-CSharp::MeleeWeaponData
-  ID: 0
+  ID: 3
   WeaponName: Whip
   Description: whip whip
-  Sprite: {fileID: 0}
-  WeaponPrefab: {fileID: 0}
+  Sprite: {fileID: 6464147724577246390, guid: e4f29d679b11cf148b4373d85cb48145, type: 3}
+  WeaponPrefab: {fileID: 4696465610019483335, guid: f4c9849abb3f3a94baea894c36c7199a, type: 3}
   WeaponType: 0
+  Level: 1
+  MaxLevel: 5
   BaseDamage: 100
   FireRate: 1
   ReloadTime: 3
   CriticalChance: 0
   CriticalMultiplier: 0
+  CanEvolution: 0
+  RequiredPassiveItemToEvolution: {fileID: 0}
+  EvolutionWeapon: {fileID: 0}
+  ConsumePassiveItemOnEvolution: 0
   AttackSound: {fileID: 0}
   HitSound: {fileID: 0}
   ReloadSound: {fileID: 0}

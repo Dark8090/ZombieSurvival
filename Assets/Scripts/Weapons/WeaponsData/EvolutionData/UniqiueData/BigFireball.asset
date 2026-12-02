@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 690a29b93ad4f324bb0cfc98bba7e121, type: 3}
   m_Name: BigFireball
   m_EditorClassIdentifier: Assembly-CSharp::UniqueWeaponData
-  ID: 5
+  ID: 7
   WeaponName: big fireball
   Description: big fireball
   Sprite: {fileID: -2278566297644842510, guid: 031b502ebcd7522429792b8cd4355978, type: 3}
@@ -28,6 +28,7 @@ MonoBehaviour:
   CanEvolution: 0
   RequiredPassiveItemToEvolution: {fileID: 0}
   EvolutionWeapon: {fileID: 0}
+  ConsumePassiveItemOnEvolution: 1
   AttackSound: {fileID: 0}
   HitSound: {fileID: 0}
   ReloadSound: {fileID: 0}

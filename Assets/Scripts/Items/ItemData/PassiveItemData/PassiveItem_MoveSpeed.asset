@@ -12,17 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c1325d41ad1b4f34b86d20010a4aa09f, type: 3}
   m_Name: PassiveItem_MoveSpeed
   m_EditorClassIdentifier: Assembly-CSharp::PassiveItemData
-  ID: 1
+  ID: 129
   Name: MoveSpeed
   Description: MoveSpeed
   Sprite: {fileID: 6718395737654965867, guid: c537d85364d1a724e9d3f69cad5f6af1, type: 3}
-  ItemPrefab: {fileID: 0}
+  ItemPrefab: {fileID: 7060372385132660057, guid: af51255a3f26b974792831c39021cd37, type: 3}
   ItemType: 0
   xdxdxdxdxd: 
-  Level: 0
-  MaxLevel: 0
+  Level: 1
+  MaxLevel: 5
   MaxHealth: 0
   RegenerationHealth: 0
   Armor: 0
-  MoveSpeed: 2
+  MoveSpeed: 5
   Might: 0

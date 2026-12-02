@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 624910a061bb0784aba4e9482c079184, type: 3}
   m_Name: PickupsItem_GreenGem
   m_EditorClassIdentifier: Assembly-CSharp::PickupsItemData
-  ID: 0
+  ID: 127
   Name: 
   Description: 
   Sprite: {fileID: 0}
   ItemPrefab: {fileID: 0}
   ItemType: 1
   xdxdxdxdxd: 
-  Count: 20
+  Count: 25

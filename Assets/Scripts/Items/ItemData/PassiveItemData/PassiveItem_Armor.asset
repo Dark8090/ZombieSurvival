@@ -12,17 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c1325d41ad1b4f34b86d20010a4aa09f, type: 3}
   m_Name: PassiveItem_Armor
   m_EditorClassIdentifier: Assembly-CSharp::PassiveItemData
-  ID: 0
+  ID: 128
   Name: Armor
   Description: Armor
   Sprite: {fileID: -3207024913825278623, guid: c537d85364d1a724e9d3f69cad5f6af1, type: 3}
-  ItemPrefab: {fileID: 0}
+  ItemPrefab: {fileID: 9061037243391034982, guid: 4a2d2e671c5900045b1ed8ab86b4fcf4, type: 3}
   ItemType: 0
   xdxdxdxdxd: 
-  Level: 2
+  Level: 1
   MaxLevel: 5
   MaxHealth: 0
   RegenerationHealth: 0
-  Armor: 3
+  Armor: 5
   MoveSpeed: 0
   Might: 0

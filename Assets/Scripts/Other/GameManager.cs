@@ -17,9 +17,12 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject greenGemPrefab;
     [SerializeField] private Sprite spriteEnemy;
     [SerializeField] private List<EnemyData> EnemyDatas;
+    [SerializeField] private List<BossData> BossDatas;
     [SerializeField] private GameObject levelUpBox;
     [SerializeField] private GameObject weaponItemBox;
     [SerializeField] private GameObject passiveItemBox;
+
+   
 
     public Transform PlayerTransform
     {
@@ -71,13 +74,15 @@ public class GameManager : MonoBehaviour
         systems = new Group<float>( // создаем группу систем
             "GameSystems",
             new MovementSystem(World),
-            new KillSystem(World));
+            new AttackSystem(World), //TODO: Не забыть включить
+            new KillSystem(World),
+            new BossPhaseSystem(World));
 
         systems.Initialize(); // инициализируем группу систем
 
-        for (int i = 0; i < 0; i++)
+        for (int i = 0; i < 1; i++)
         {
-            SpawnEnemy($"Enemy_{i}", Random.insideUnitCircle * 5f);
+            SpawnEnemy($"Enemy_{i}", Random.insideUnitCircle * 10f, EnemyDatas[1]);
         }
 
 
@@ -92,11 +97,7 @@ public class GameManager : MonoBehaviour
     }
 
 
-    private void LevelUp()
-    {
-        LevelUpBox.SetActive(true);
-    }
-    private void SpawnEnemy(string name, Vector2 startPos)
+    private void SpawnEnemy(string name, Vector2 startPos, EnemyData data)
     {
         var go = new GameObject();
         go.name = name;
@@ -119,19 +120,27 @@ public class GameManager : MonoBehaviour
 
 
         Vector2 randomDirection = Random.insideUnitCircle.normalized;
-        float randomSpeed = Random.Range(1f, 3f);
+        //float randomSpeed = Random.Range(1f, 3f);
 
+        BossData bossData = data as BossData;
+        float maxHealth = bossData != null ? bossData.MaxHealth : 100f;
+        float speed = bossData != null ? bossData.WalkSpeed : Random.Range(1f, 3f);
 
         var entity = World.Create(
             new Position { Value = startPos },
-            new Velocity { Direction = randomDirection, Speed = randomSpeed },
+            new Velocity { Direction = randomDirection, Speed = speed },
             new Rigidbody2DRef { Value = rb },
             new TransformRef { Value = go.transform },
             new GameObjectRef { Value = go },
-            new EnemyTag { enemyData = EnemyDatas[0] },
-            new SpriteRendererRef { Value = spriteRenderer},
-            new AnimationState { Timer = 0f, FrameIndex = 0},
-            new Health { CurrentHP = 100, MaxHealth = 100 });
+            new EnemyTag { enemyData = data },
+            new SpriteRendererRef { Value = spriteRenderer },
+            new AnimationState { Timer = 0f, FrameIndex = 0 },
+            new Health { CurrentHP = maxHealth, MaxHealth = maxHealth });
+
+        if (bossData != null)
+        {
+            World.Add(entity, new BossPhase { BossState = BossState.Normal });
+        }
 
         //var sprite = World.Get<SpriteRendererRef>(entity);
         //spriteRenderer.sprite = EnemyDatas[0].Sprites[0];
@@ -139,6 +148,11 @@ public class GameManager : MonoBehaviour
         //var enemyData = World.Get<EnemyTag>(entity);
         RegisterEntity(entity, go);
     }
+
+    //private void SpawnEnemy(string name, Vector2 startPos)
+    //{
+
+    //}
 
 
 

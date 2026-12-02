@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36286c8ede26c6140a8f5086f8e82983, type: 3}
   m_Name: Pistol
   m_EditorClassIdentifier: Assembly-CSharp::RangedWeaponData
-  ID: 2
+  ID: 4
   WeaponName: Pistol
   Description: Just gun...
   Sprite: {fileID: -3649581771365044444, guid: 892c23f491a273d4bb9f71a1c9ccfd40, type: 3}
-  WeaponPrefab: {fileID: 0}
+  WeaponPrefab: {fileID: 8920387676493778309, guid: 041921d460f3fbf49a916b99812b9d68, type: 3}
   WeaponType: 0
-  Level: 3
+  Level: 1
   MaxLevel: 5
   BaseDamage: 9.8
   FireRate: 5
@@ -28,6 +28,7 @@ MonoBehaviour:
   CanEvolution: 0
   RequiredPassiveItemToEvolution: {fileID: 0}
   EvolutionWeapon: {fileID: 0}
+  ConsumePassiveItemOnEvolution: 0
   AttackSound: {fileID: 0}
   HitSound: {fileID: 0}
   ReloadSound: {fileID: 0}

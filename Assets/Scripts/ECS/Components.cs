@@ -16,6 +16,12 @@ public struct Health
     public float MaxHealth;
     public float CurrentHP;
 }
+public struct BossPhase
+{
+    public BossState BossState;
+    public float AttackTimer;
+    public int CurrentAttackIndex;
+}
 
 
 
@@ -56,5 +62,17 @@ public struct EnemyTag
 public enum EnemyType
 {
     Melee,
-    Ranged
+    Ranged,
+    Boss
+}
+public enum BossState
+{
+    Normal = 1,
+    Angry = 2,
+    Rage = 3
+}
+public enum AttackType
+{
+    Melee,
+    Ranged,
 }

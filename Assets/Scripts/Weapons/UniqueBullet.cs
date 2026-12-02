@@ -22,7 +22,7 @@ public class UniqueBullet : MonoBehaviour
         //transform.Translate(direction * Speed * Time.deltaTime);
     }
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void OnTriggerEnter2D(Collider2D collision) //TODO: Для рефакторинга: подумать как обыграть с TakeDamage/IDamagable
     {
         if (!GameManager.Instance.GameObjectToEntity.TryGetValue(collision.gameObject, out Entity targetEntity)) return; // проверка, есть ли объект в Entity словаре
         if (!GameManager.Instance.World.Has<EnemyTag, Health>(targetEntity)) return; // проверяем, враг ли наш объект-энтити и есть ли у него здоровье

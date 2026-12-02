@@ -23,7 +23,6 @@ public class Whip : MeleeWeapon
     private void Start()
     {
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-        
     }
 
     private void Update()
